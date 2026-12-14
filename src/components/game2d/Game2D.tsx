@@ -264,7 +264,11 @@ export const Game2D = () => {
   const hold = (key: "left" | "right" | "jump") => ({
     onPointerDown: (e: ReactPointerEvent) => {
       e.preventDefault();
-      (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+      try {
+        (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+      } catch {
+        // Pointer already released: the press still registers.
+      }
       inputRef.current[key] = true;
       if (key === "jump") inputRef.current.jumpPressed = true;
     },
