@@ -19,4 +19,4 @@ Para adicionar a imagem de um projeto:
 
 Projetos sem `image` mostram as iniciais do título como marca d'água.
 Ainda sem screenshot: Screen Match Movies, GameStore e Auto Escola.
-Uni Risos e Oliver's Barbearia têm capturas em 800 px de largura; vale trocar por versões em 1280 px.
+Uni Risos, Oliver's Barbearia, Sensation e Studio Aura têm capturas em 800 px de largura; vale trocar por versões em 1280 px.
