@@ -78,7 +78,7 @@ const Hub = () => (
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.7, ease: EASE }}
           src={jonasPhoto}
-          alt="Jonas Esteves"
+          alt=""
           width={56}
           height={56}
           className="w-14 h-14 rounded-full object-cover object-top border border-primary/50"

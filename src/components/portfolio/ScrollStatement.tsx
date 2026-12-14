@@ -50,9 +50,9 @@ export const ScrollStatement = ({ text, eyebrow }: { text: string; eyebrow: stri
         <div className="container max-w-6xl">
           <span className="label-sm text-muted-foreground block mb-8">{eyebrow}</span>
           <p
-            aria-label={plain}
             className="font-display font-medium leading-[1.08] tracking-tight text-[clamp(1.75rem,4.6vw,4.75rem)]"
           >
+            <span className="sr-only">{plain}</span>
             {words.map(({ word, accent }, i) =>
               reduced ? (
                 <span key={i} aria-hidden className={`inline-block mr-[0.26em] ${accent ? "text-primary" : ""}`}>
