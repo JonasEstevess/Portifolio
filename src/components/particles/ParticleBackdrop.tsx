@@ -44,12 +44,15 @@ const ParticleBackdrop = () => {
       return; // No WebGL: the page simply keeps its plain background.
     }
 
-    // Beside the text on wide screens; behind it, smaller and centred, on narrow ones.
+    let section = "home";
+    // Beside the text on wide screens; behind it, smaller and centred, on narrow ones. In the hero the
+    // portrait photo fills the right column, so the galaxy grows to wrap its arms around the photo.
     const place = () => {
       const { innerWidth: w, innerHeight: h } = window;
       const aspect = w / h;
       stage.resize();
-      if (w >= 1024 && aspect > 1.2) stage.setLayout({ x: Math.min(4.7, aspect * 2.35), y: 0.2, scale: 0.7 });
+      if (w >= 1024 && aspect > 1.2 && section === "home") stage.setLayout({ x: Math.min(3.6, aspect * 2), y: 0, scale: 1.2 });
+      else if (w >= 1024 && aspect > 1.2) stage.setLayout({ x: Math.min(4.7, aspect * 2.35), y: 0.2, scale: 0.7 });
       else stage.setLayout({ x: 0, y: 0.4, scale: Math.max(0.5, Math.min(0.8, aspect * 0.95)) });
     };
     place();
@@ -72,7 +75,10 @@ const ParticleBackdrop = () => {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) stage.setChapter(SECTION_SHAPES[entry.target.id]);
+          if (!entry.isIntersecting) continue;
+          section = entry.target.id;
+          stage.setChapter(SECTION_SHAPES[section]);
+          place();
         }
       },
       { rootMargin: "-45% 0px -50% 0px" }
