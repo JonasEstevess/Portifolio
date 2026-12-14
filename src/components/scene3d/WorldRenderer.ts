@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { PARTICLE_FRAGMENT, PARTICLE_VERTEX } from "@/components/particles/ParticleStage";
+import { createQualityGovernor, type QualityGovernor } from "@/components/particles/quality";
 import { atom, galaxy, gallery, helix, paperPlane, portrait, seeded, sphere, type Shape } from "@/components/particles/shapes";
 import { hexToNumber, SECTIONS, type SectionId } from "@/data/sections";
 import { EYE_HEIGHT, type Explorer } from "@/game3d/explorer";
@@ -50,6 +51,9 @@ export class WorldRenderer {
   private wasGrounded = true;
   private portalShown = 0;
   private particleCount: number;
+  private quality: QualityGovernor;
+  /** Labels are drawn on canvases; they are redrawn once the web fonts have loaded. */
+  private redrawLabels: (() => void)[] = [];
   private disposed = false;
 
   constructor(
@@ -59,7 +63,8 @@ export class WorldRenderer {
   ) {
     this.particleCount = options.lowPower ? 3200 : 7000;
     this.renderer = new THREE.WebGLRenderer({ antialias: !options.lowPower, powerPreference: "high-performance" });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, options.lowPower ? 1.5 : 2));
+    this.quality = createQualityGovernor(Math.min(window.devicePixelRatio, options.lowPower ? 1.5 : 2));
+    this.renderer.setPixelRatio(this.quality.ratio);
     this.renderer.setClearColor(0x04050d, 1);
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.2;
@@ -81,6 +86,10 @@ export class WorldRenderer {
     this.sparks = this.buildSparks();
     this.loadPortrait();
     this.resize();
+    // A first visit can reach this before Space Grotesk has downloaded; repaint the labels when it has.
+    document.fonts?.ready.then(() => {
+      if (!this.disposed) this.redrawLabels.forEach((redraw) => redraw());
+    });
   }
 
   // ---- scenery ----------------------------------------------------------
@@ -232,7 +241,8 @@ export class WorldRenderer {
   }
 
   private label(text: string, color: string) {
-    const texture = this.canvasTexture(1024, 160, (ctx) => {
+    const paint = (ctx: CanvasRenderingContext2D) => {
+      ctx.clearRect(0, 0, 1024, 160);
       ctx.font = "600 70px 'Space Grotesk', system-ui, sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -240,6 +250,11 @@ export class WorldRenderer {
       ctx.shadowBlur = 24;
       ctx.fillStyle = "#ffffff";
       ctx.fillText(text, 512, 80);
+    };
+    const texture = this.canvasTexture(1024, 160, paint);
+    this.redrawLabels.push(() => {
+      paint((texture.image as HTMLCanvasElement).getContext("2d")!);
+      texture.needsUpdate = true;
     });
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false }));
     sprite.scale.set(9, 1.4, 1);
@@ -426,6 +441,10 @@ export class WorldRenderer {
   /** Draws one frame from the simulation state. `yaw` and `pitch` are the player's look angles. */
   render(dt: number, clock: number, yaw: number, pitch: number) {
     if (this.disposed) return;
+    if (this.quality.frame(dt)) {
+      this.renderer.setPixelRatio(this.quality.ratio);
+      this.resize();
+    }
     const explorer = this.explorer;
     const p = explorer.position;
     const ease = (rate: number) => Math.min(1, dt * rate);

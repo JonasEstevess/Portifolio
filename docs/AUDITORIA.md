@@ -105,6 +105,44 @@ malhas instanciadas.
   conflita com a versão atual de `Projects.tsx`. Ele foi incorporado ao histórico por um merge
   que mantém a versão nova do arquivo, para a branch poder avançar sem reescrever histórico.
 
+## Revisão de dezembro de 2026 (versão 3.1)
+
+Revisão geral depois do mundo 3D em primeira pessoa e do fundo de partículas, feita na branch
+`melhorias/revisao-geral`. Cada item diz o que foi visto e o que mudou.
+
+### Corrigido
+
+| Área | O que foi encontrado | O que mudou |
+| ---- | -------------------- | ----------- |
+| Legibilidade | No celular, as partículas cruzavam o slogan, o texto do Sobre, a grade de skills, a descrição de projeto e o texto de contato. | Ficam fortes enquanto a página rola e caem para 10% (celular) ou 20% (desktop) quando o visitante para para ler. |
+| Hero no desktop | A galáxia ficava inteira atrás da foto. | Enquanto o topo está visível, ela cresce e se centra na foto, com os braços em volta. |
+| Partículas | Uma nova forma pedida no meio de uma transição fazia a nuvem dar um salto. | A próxima transição parte de onde cada partícula está (`morph.ts`). |
+| Aparelhos fracos | Resolução fixa, sem reação a quadros lentos. | Um regulador baixa a resolução quando o aparelho fica abaixo de ~42 fps e sobe de novo quando sobra folga (`quality.ts`), na landing e no mundo 3D. |
+| Aparelhos fracos | O fundo de partículas carregava sempre. | Não carrega com economia de dados, redução de movimento, até 2 GB de memória ou até 2 núcleos. |
+| Toque | Os controles abortavam se o navegador recusasse capturar o dedo. | Funcionam mesmo assim. Testado com toques simulados: no 3D o direcional anda e arrastar gira a câmera; no 2D os botões andam e pulam. |
+| Jogo 2D em pé | Cena de 328 px de altura num celular de 375 px; o aviso do terminal cobria o personagem. | Cena de 375 px (14 blocos de largura) e aviso sobre a faixa do chão. |
+| Mundo 3D | Os nomes das ilhas podiam ser desenhados antes da fonte carregar. | São redesenhados quando a fonte chega. |
+| Acessibilidade | Títulos animados e a frase do scroll escondiam cada palavra e dependiam de `aria-label` num `span`/`p`, que vários leitores de tela ignoram. | Texto oculto visualmente com o conteúdo real. |
+| SEO | Todas as rotas declaravam o hub como página canônica, ou seja, diziam ao Google que `/landing`, `/3d` e `/2d` eram cópias dele. | Cada página define canônica, `og:url` e descrição. Ícone para iPhone, `lastmod` no sitemap. |
+| Robustez | Depois de um deploy, uma aba aberta pedia arquivos que não existem mais e ficava em branco. | Recarrega uma vez e, se falhar de novo, mostra uma tela com "Recarregar" e "Voltar ao início". Testado forçando a falha. |
+| Conteúdo | Faltavam os dois projetos mais completos; dois links apontavam para repositórios renomeados. | Uni Risos e Oliver's Barbearia abrem a galeria; Node.js, Firebase e SQL entram nas skills; links atualizados. |
+| Conteúdo | Sensation e Studio Aura estavam no GitHub, mas fora do portfólio; o texto "Desenvolvedor" tinha "desenvolvimento de web" e "Inteligência artificial". | Com a aprovação do Jonas, os dois projetos entraram e o texto foi corrigido. |
+
+### Medido
+
+- Bundle: a landing baixa ~105 kB (gzip) para o texto aparecer; o three.js (124 kB gzip) só
+  chega depois, para o fundo de partículas, ou em `/3d`.
+- Tempo de JavaScript por quadro no mundo 3D: ~1 ms (p50) e 1,6 ms (p95) num notebook.
+- Todos os links de projeto respondem; o LinkedIn bloqueia verificação automática (999), o
+  que é normal.
+
+### Não foi possível medir
+
+- **FPS real.** O painel de teste limita qualquer página a 30 quadros por segundo, até uma
+  página vazia. O regulador de resolução existe justamente para reagir ao aparelho real.
+- **Celular de verdade.** Toque e layout foram verificados por emulação de tamanho de tela e
+  toques simulados.
+
 ## 6. O que estava bom e foi preservado
 
 - Identidade visual (índigo sobre azul-noite, Space Grotesk + DM Sans).

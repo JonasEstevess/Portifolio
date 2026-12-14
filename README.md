@@ -41,7 +41,7 @@ O site abre em `http://localhost:8080`.
 | `npm run preview`   | Serve o build localmente                |
 | `npm run lint`      | ESLint                                  |
 | `npm run typecheck` | Checagem de tipos                       |
-| `npm test`          | Testes (jogo 2D, mundo 3D, formas e dados) |
+| `npm test`          | Testes (jogos, partículas, dados e recuperação de erros) |
 
 ## Estrutura
 

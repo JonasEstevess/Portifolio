@@ -24,6 +24,34 @@ export const slugify = (title: string) =>
 
 export const projects: Project[] = [
   {
+    title: "Uni Risos",
+    image: "/projects/uni-risos.webp",
+    description:
+      "Site, app instalável e sistema de agenda da Uni Risos, clínica odontológica no Jardim Iae. O paciente agenda em três passos, reagenda ou cancela pelo app e recebe a confirmação e o lembrete da véspera por notificação.",
+    extra:
+      "A clínica usa o mesmo app para ver a agenda do dia em tempo real, confirmar consultas, lançar marcações feitas por telefone, bloquear horários e chamar o paciente no WhatsApp. Funções serverless na Vercel cuidam dos avisos e dos lembretes diários, com Firebase para login e dados e política de privacidade conforme a LGPD.",
+    tags: ["JavaScript", "PWA", "Firebase", "Node.js", "Notificações push", "LGPD"],
+    badge: "Site, app e agenda completos",
+    liveUrl: "https://uni-risos.vercel.app",
+    liveLabel: "Ver site",
+    repoUrl: "https://github.com/JonasEstevess/UniRisos",
+    accent: "from-lime-500/20 to-emerald-500/20",
+  },
+  {
+    title: "Oliver's Barbearia",
+    image: "/projects/oliver-s-barbearia.webp",
+    description:
+      "Site de agendamento online da Oliver's Barbearia, no Jardim Amália. O cliente escolhe serviço, barbeiro e horário em quatro passos, vendo só horários realmente livres, e acompanha o histórico, cancela ou repete um serviço pela própria conta.",
+    extra:
+      "O dono tem um painel com a agenda do dia por barbeiro, faturamento previsto, bloqueios de folgas e feriados e busca de clientes. Back-end em Node.js com Express e SQLite (Turso), senhas com scrypt, recuperação de senha por e-mail, notificações push e exclusão de conta conforme a LGPD.",
+    tags: ["JavaScript", "Node.js", "Express", "SQLite", "Notificações push", "LGPD"],
+    badge: "Agendamento com painel do dono",
+    liveUrl: "https://oliversbarbearia.vercel.app",
+    liveLabel: "Ver site",
+    repoUrl: "https://github.com/JonasEstevess/OliversBarbearia",
+    accent: "from-amber-500/20 to-yellow-700/20",
+  },
+  {
     title: "Super Mario Galaxy",
     image: "/projects/super-mario-galaxy.webp",
     description:
@@ -34,7 +62,7 @@ export const projects: Project[] = [
     badge: "Experiência visual inspirada em games",
     liveUrl: "https://super-mario-galaxymovie.vercel.app/",
     liveLabel: "Visualizar projeto",
-    repoUrl: "https://github.com/JonasEstevess/SuperMarioGalaxy.git",
+    repoUrl: "https://github.com/JonasEstevess/SuperMarioGalaxy",
     accent: "from-blue-500/20 to-indigo-500/20",
   },
   {
@@ -65,6 +93,32 @@ export const projects: Project[] = [
     accent: "from-pink-500/20 to-rose-500/20",
   },
   {
+    title: "Sensation",
+    image: "/projects/sensation.webp",
+    description:
+      "Landing page da Sensation, marca de bebidas funcionais 100% naturais com ingredientes brasileiros. Apresenta a linha de quatro latas, cada uma com uma sensação (tranquilidade, energia suave, foco e equilíbrio), além de missão, visão e valores da marca.",
+    extra:
+      "Experiência visual com tela de abertura animada, fundo em gradiente que muda de cor com a rolagem e cartões de produto com identidade própria para cada sabor.",
+    tags: ["HTML", "CSS", "JavaScript", "UI/UX", "Animações", "Branding"],
+    liveUrl: "https://sensation-one.vercel.app/",
+    liveLabel: "Ver site",
+    repoUrl: "https://github.com/JonasEstevess/Sensation",
+    accent: "from-violet-500/20 to-lime-500/20",
+  },
+  {
+    title: "Studio Aura",
+    image: "/projects/studio-aura.webp",
+    description:
+      "Landing page premium para um escritório de arquitetura e design de interiores de alto padrão, com o conceito de luxo discreto: identidade minimalista, tipografia editorial e foco em conversão de contatos.",
+    extra:
+      "Hero com vídeo de fundo, metodologia em três etapas, galeria de projetos, depoimentos em slider, formulário com validação, integração com WhatsApp e animações de rolagem com GSAP e ScrollTrigger.",
+    tags: ["HTML", "CSS", "JavaScript", "GSAP", "UI/UX", "Responsividade"],
+    liveUrl: "https://studio-aura-xi.vercel.app/",
+    liveLabel: "Ver site",
+    repoUrl: "https://github.com/JonasEstevess/StudioAura",
+    accent: "from-amber-500/20 to-stone-500/20",
+  },
+  {
     title: "Clone Airbnb",
     image: "/projects/clone-airbnb.webp",
     description:
@@ -83,7 +137,7 @@ export const projects: Project[] = [
     tags: ["JavaScript", "HTML", "CSS"],
     liveUrl: "https://secret-number.vercel.app/",
     liveLabel: "Ver site",
-    repoUrl: "https://github.com/JonasEstevess/Jogo-do-n-secreto",
+    repoUrl: "https://github.com/JonasEstevess/SecretNumber",
     accent: "from-fuchsia-500/20 to-pink-500/20",
   },
   {

@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { RouteErrorBoundary } from "./components/RouteErrorBoundary";
 import Hub from "./pages/Hub.tsx";
 
 // Each experience is its own chunk: visiting the hub or the landing page never
@@ -26,15 +27,17 @@ const ScrollToTop = () => {
 const App = () => (
   <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
     <ScrollToTop />
-    <Suspense fallback={<RouteFallback />}>
-      <Routes>
-        <Route path="/" element={<Hub />} />
-        <Route path="/landing" element={<Index />} />
-        <Route path="/3d" element={<Scene3DPage />} />
-        <Route path="/2d" element={<Game2DPage />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-    </Suspense>
+    <RouteErrorBoundary>
+      <Suspense fallback={<RouteFallback />}>
+        <Routes>
+          <Route path="/" element={<Hub />} />
+          <Route path="/landing" element={<Index />} />
+          <Route path="/3d" element={<Scene3DPage />} />
+          <Route path="/2d" element={<Game2DPage />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
+    </RouteErrorBoundary>
   </BrowserRouter>
 );
 

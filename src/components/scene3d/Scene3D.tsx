@@ -388,7 +388,12 @@ export const Scene3D = () => {
   const onTouchDown = (e: React.PointerEvent) => {
     if (e.pointerType === "mouse") return;
     const t = touches.current;
-    e.currentTarget.setPointerCapture?.(e.pointerId);
+    try {
+      // Keeps the drag ours even when the finger slides over a button; can throw if the pointer is already gone.
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      /* the drag still works, just without capture */
+    }
     if (e.clientX < window.innerWidth * 0.45 && t.move === null) {
       t.move = e.pointerId;
       t.origin = { x: e.clientX, y: e.clientY };

@@ -43,12 +43,13 @@ export const RevealWords = ({
   return (
     <motion.span
       className={`block ${className}`}
-      aria-label={text.replace(/\*/g, "").replace(/\n/g, " ")}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-10% 0px" }}
       transition={{ staggerChildren: stagger, delayChildren: delay }}
     >
+      {/* aria-label is ignored on plain spans by several screen readers; real hidden text is read everywhere. */}
+      <span className="sr-only">{text.replace(/\*/g, "").replace(/\n/g, " ")}</span>
       {words.map(({ word, accent }, i) =>
         word === "\n" ? (
           <br key={i} aria-hidden />

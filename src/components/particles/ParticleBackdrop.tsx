@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { usePrefersReducedMotion } from "@/hooks/use-reduced-motion";
 import { ParticleStage, SHAPE, type ShapeIndex } from "./ParticleStage";
+import { shouldSkipDecorativeWebGL } from "./quality";
 
 /** Which sculpture stands behind each section of the landing page. */
 const SECTION_SHAPES: Record<string, ShapeIndex> = {
@@ -25,6 +26,16 @@ const ParticleBackdrop = () => {
     const mount = mountRef.current;
     if (!mount) return;
     const small = window.matchMedia("(max-width: 767px), (pointer: coarse)").matches;
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
+    if (
+      shouldSkipDecorativeWebGL({
+        saveData: nav.connection?.saveData,
+        reducedMotion: reduced,
+        deviceMemory: nav.deviceMemory,
+        cores: navigator.hardwareConcurrency,
+      })
+    )
+      return;
 
     let stage: ParticleStage;
     try {
@@ -33,21 +44,41 @@ const ParticleBackdrop = () => {
       return; // No WebGL: the page simply keeps its plain background.
     }
 
-    // Beside the text on wide screens; behind it, smaller and centred, on narrow ones.
+    let section = "home";
+    // Beside the text on wide screens; behind it, smaller and centred, on narrow ones. In the hero the
+    // portrait photo fills the right column, so the galaxy grows to wrap its arms around the photo.
     const place = () => {
       const { innerWidth: w, innerHeight: h } = window;
       const aspect = w / h;
       stage.resize();
-      if (w >= 1024 && aspect > 1.2) stage.setLayout({ x: Math.min(4.7, aspect * 2.35), y: 0.2, scale: 0.7 });
+      if (w >= 1024 && aspect > 1.2 && section === "home") stage.setLayout({ x: Math.min(3.6, aspect * 2), y: 0, scale: 1.2 });
+      else if (w >= 1024 && aspect > 1.2) stage.setLayout({ x: Math.min(4.7, aspect * 2.35), y: 0.2, scale: 0.7 });
       else stage.setLayout({ x: 0, y: 0.4, scale: Math.max(0.5, Math.min(0.8, aspect * 0.95)) });
     };
     place();
     window.addEventListener("resize", place);
 
+    // Legibility: the sculpture shows off while the page moves and fades to a faint texture
+    // while the visitor stops to read, so it never sits at full strength behind a paragraph.
+    const bright = small ? 0.5 : 0.65;
+    const dim = small ? 0.1 : 0.2;
+    let idle = 0;
+    const setOpacity = (value: number) => (mount.style.opacity = String(value));
+    const onScroll = () => {
+      setOpacity(bright);
+      window.clearTimeout(idle);
+      idle = window.setTimeout(() => setOpacity(window.scrollY < window.innerHeight * 0.3 && !small ? bright : dim), 700);
+    };
+    setOpacity(small ? dim : bright);
+    window.addEventListener("scroll", onScroll, { passive: true });
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) stage.setChapter(SECTION_SHAPES[entry.target.id]);
+          if (!entry.isIntersecting) continue;
+          section = entry.target.id;
+          stage.setChapter(SECTION_SHAPES[section]);
+          place();
         }
       },
       { rootMargin: "-45% 0px -50% 0px" }
@@ -69,6 +100,8 @@ const ParticleBackdrop = () => {
 
     return () => {
       window.removeEventListener("resize", place);
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(idle);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);
       document.documentElement.removeEventListener("pointerleave", onLeave);
@@ -77,7 +110,7 @@ const ParticleBackdrop = () => {
     };
   }, [reduced]);
 
-  return <div ref={mountRef} aria-hidden className="fixed inset-0 z-[1] pointer-events-none opacity-45 lg:opacity-60" />;
+  return <div ref={mountRef} aria-hidden className="fixed inset-0 z-[1] pointer-events-none opacity-0 transition-opacity duration-700" />;
 };
 
 export default ParticleBackdrop;
