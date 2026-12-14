@@ -1,4 +1,6 @@
 import * as THREE from "three";
+import { freezeInFlight } from "./morph";
+import { createQualityGovernor, type QualityGovernor } from "./quality";
 import { atom, galaxy, gallery, helix, paperPlane, portrait, seeded, sphere, type Shape } from "./shapes";
 
 /** The sculptures, by index. */
@@ -121,6 +123,7 @@ export class ParticleStage {
   private hit = new THREE.Vector3();
   private carouselAngle = 0;
   private carouselOpacity = 0;
+  private quality: QualityGovernor;
 
   constructor(
     private mount: HTMLElement,
@@ -132,7 +135,8 @@ export class ParticleStage {
       alpha: options.transparent === true,
       powerPreference: "high-performance",
     });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, options.transparent ? 1.5 : 2));
+    this.quality = createQualityGovernor(Math.min(window.devicePixelRatio, options.transparent ? 1.5 : 2));
+    this.renderer.setPixelRatio(this.quality.ratio);
     this.renderer.setClearColor(0x05060f, options.transparent ? 0 : 1);
     mount.appendChild(this.renderer.domElement);
 
@@ -256,10 +260,11 @@ export class ParticleStage {
     const to = geometry.getAttribute("aTo") as THREE.BufferAttribute;
     const colorFrom = geometry.getAttribute("aColorFrom") as THREE.BufferAttribute;
     const colorTo = geometry.getAttribute("aColorTo") as THREE.BufferAttribute;
-    // Whatever was the target becomes the start. The component blocks input while a morph runs,
-    // so the previous transition has always finished by now.
-    (from.array as Float32Array).set(to.array as Float32Array);
-    (colorFrom.array as Float32Array).set(colorTo.array as Float32Array);
+    // Start from where every particle is right now. A new target can arrive mid-morph (fast
+    // scrolling on the landing page); restarting from the old start would make the cloud jump.
+    const seeds = geometry.getAttribute("aRand").array as Float32Array;
+    freezeInFlight(from.array as Float32Array, to.array as Float32Array, seeds, this.progress);
+    freezeInFlight(colorFrom.array as Float32Array, colorTo.array as Float32Array, seeds, this.progress);
     (to.array as Float32Array).set(shape.positions);
     (colorTo.array as Float32Array).set(shape.colors);
     from.needsUpdate = to.needsUpdate = colorFrom.needsUpdate = colorTo.needsUpdate = true;
@@ -310,7 +315,12 @@ export class ParticleStage {
   private animate = () => {
     if (this.disposed) return;
     this.frameId = requestAnimationFrame(this.animate);
-    const dt = Math.min(this.clock.getDelta(), 0.05);
+    const raw = this.clock.getDelta();
+    const dt = Math.min(raw, 0.05);
+    if (this.quality.frame(raw)) {
+      this.renderer.setPixelRatio(this.quality.ratio);
+      this.resize();
+    }
     const uniforms = this.points.material.uniforms;
     const ease = (rate: number) => Math.min(1, dt * rate);
 
