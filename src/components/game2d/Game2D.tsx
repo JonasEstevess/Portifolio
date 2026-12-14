@@ -374,9 +374,9 @@ export const Game2D = () => {
           </div>
         )}
 
-        {/* Terminal prompt */}
+        {/* Terminal prompt: sits on the floor strip at the bottom of the scene, so it never covers the player. */}
         {phase === "playing" && nearMeta && !panel && (
-          <div className="absolute inset-x-0 bottom-[30%] flex justify-center">
+          <div className="absolute inset-x-0 bottom-1.5 sm:bottom-3 flex justify-center">
             <button
               onClick={() => openSection(nearMeta.id)}
               className="flex items-center gap-2 px-3 py-1.5 bg-black/70 border text-white text-[10px] sm:text-xs backdrop-blur-sm"
