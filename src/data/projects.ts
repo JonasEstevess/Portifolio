@@ -24,6 +24,34 @@ export const slugify = (title: string) =>
 
 export const projects: Project[] = [
   {
+    title: "Uni Risos",
+    image: "/projects/uni-risos.webp",
+    description:
+      "Site, app instalável e sistema de agenda da Uni Risos, clínica odontológica no Jardim Iae. O paciente agenda em três passos, reagenda ou cancela pelo app e recebe a confirmação e o lembrete da véspera por notificação.",
+    extra:
+      "A clínica usa o mesmo app para ver a agenda do dia em tempo real, confirmar consultas, lançar marcações feitas por telefone, bloquear horários e chamar o paciente no WhatsApp. Funções serverless na Vercel cuidam dos avisos e dos lembretes diários, com Firebase para login e dados e política de privacidade conforme a LGPD.",
+    tags: ["JavaScript", "PWA", "Firebase", "Node.js", "Notificações push", "LGPD"],
+    badge: "Site, app e agenda completos",
+    liveUrl: "https://uni-risos.vercel.app",
+    liveLabel: "Ver site",
+    repoUrl: "https://github.com/JonasEstevess/UniRisos",
+    accent: "from-lime-500/20 to-emerald-500/20",
+  },
+  {
+    title: "Oliver's Barbearia",
+    image: "/projects/oliver-s-barbearia.webp",
+    description:
+      "Site de agendamento online da Oliver's Barbearia, no Jardim Amália. O cliente escolhe serviço, barbeiro e horário em quatro passos, vendo só horários realmente livres, e acompanha o histórico, cancela ou repete um serviço pela própria conta.",
+    extra:
+      "O dono tem um painel com a agenda do dia por barbeiro, faturamento previsto, bloqueios de folgas e feriados e busca de clientes. Back-end em Node.js com Express e SQLite (Turso), senhas com scrypt, recuperação de senha por e-mail, notificações push e exclusão de conta conforme a LGPD.",
+    tags: ["JavaScript", "Node.js", "Express", "SQLite", "Notificações push", "LGPD"],
+    badge: "Agendamento com painel do dono",
+    liveUrl: "https://oliversbarbearia.vercel.app",
+    liveLabel: "Ver site",
+    repoUrl: "https://github.com/JonasEstevess/OliversBarbearia",
+    accent: "from-amber-500/20 to-yellow-700/20",
+  },
+  {
     title: "Super Mario Galaxy",
     image: "/projects/super-mario-galaxy.webp",
     description:
@@ -34,7 +62,7 @@ export const projects: Project[] = [
     badge: "Experiência visual inspirada em games",
     liveUrl: "https://super-mario-galaxymovie.vercel.app/",
     liveLabel: "Visualizar projeto",
-    repoUrl: "https://github.com/JonasEstevess/SuperMarioGalaxy.git",
+    repoUrl: "https://github.com/JonasEstevess/SuperMarioGalaxy",
     accent: "from-blue-500/20 to-indigo-500/20",
   },
   {
@@ -83,7 +111,7 @@ export const projects: Project[] = [
     tags: ["JavaScript", "HTML", "CSS"],
     liveUrl: "https://secret-number.vercel.app/",
     liveLabel: "Ver site",
-    repoUrl: "https://github.com/JonasEstevess/Jogo-do-n-secreto",
+    repoUrl: "https://github.com/JonasEstevess/SecretNumber",
     accent: "from-fuchsia-500/20 to-pink-500/20",
   },
   {
