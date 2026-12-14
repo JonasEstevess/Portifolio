@@ -50,10 +50,21 @@ A versão 2.1 (escultura de partículas em tela cheia, navegada por rolagem) dur
 pedido era um jogo em que se anda. As partículas ficaram, agora como monumentos dentro do
 mundo e como fundo da landing.
 
+## Entregue na versão 3.1 (branch `melhorias/revisao-geral`, aguardando aprovação)
+
+Revisão geral: legibilidade das partículas, galáxia em volta da foto, resolução adaptável,
+controles de toque, jogo 2D maior no celular em pé, acessibilidade dos títulos, canônica por
+página, recuperação de tela em branco após deploy e os projetos Uni Risos e Oliver's
+Barbearia. Detalhes na [auditoria](AUDITORIA.md#revisão-de-dezembro-de-2026-versão-31).
+
 ## Próximos passos
 
 ### Prioridade alta
 
+0. **Decisões do Jonas.** Incluir ou não os projetos Sensation e Studio Aura, e se o texto
+   "Desenvolvedor" do Sobre pode ser corrigido ("desenvolvimento web", "Inteligência
+   Artificial").
+0. **Telas em alta.** As capturas de Uni Risos e Oliver's estão em 800 px; trocar por 1280 px.
 1. **Screenshots que faltam.** Screen Match Movies, GameStore e Auto Escola ainda mostram
    só as iniciais. Basta salvar o WebP em `public/projects/` e preencher `image`.
 2. **Repositório do TCC.** O botão "Código" do Cubo Multissensorial aponta para o perfil do
