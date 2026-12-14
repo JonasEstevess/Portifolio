@@ -126,6 +126,7 @@ Revisão geral depois do mundo 3D em primeira pessoa e do fundo de partículas, 
 | SEO | Todas as rotas declaravam o hub como página canônica, ou seja, diziam ao Google que `/landing`, `/3d` e `/2d` eram cópias dele. | Cada página define canônica, `og:url` e descrição. Ícone para iPhone, `lastmod` no sitemap. |
 | Robustez | Depois de um deploy, uma aba aberta pedia arquivos que não existem mais e ficava em branco. | Recarrega uma vez e, se falhar de novo, mostra uma tela com "Recarregar" e "Voltar ao início". Testado forçando a falha. |
 | Conteúdo | Faltavam os dois projetos mais completos; dois links apontavam para repositórios renomeados. | Uni Risos e Oliver's Barbearia abrem a galeria; Node.js, Firebase e SQL entram nas skills; links atualizados. |
+| Conteúdo | Sensation e Studio Aura estavam no GitHub, mas fora do portfólio; o texto "Desenvolvedor" tinha "desenvolvimento de web" e "Inteligência artificial". | Com a aprovação do Jonas, os dois projetos entraram e o texto foi corrigido. |
 
 ### Medido
 
