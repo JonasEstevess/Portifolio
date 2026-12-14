@@ -93,6 +93,32 @@ export const projects: Project[] = [
     accent: "from-pink-500/20 to-rose-500/20",
   },
   {
+    title: "Sensation",
+    image: "/projects/sensation.webp",
+    description:
+      "Landing page da Sensation, marca de bebidas funcionais 100% naturais com ingredientes brasileiros. Apresenta a linha de quatro latas, cada uma com uma sensação (tranquilidade, energia suave, foco e equilíbrio), além de missão, visão e valores da marca.",
+    extra:
+      "Experiência visual com tela de abertura animada, fundo em gradiente que muda de cor com a rolagem e cartões de produto com identidade própria para cada sabor.",
+    tags: ["HTML", "CSS", "JavaScript", "UI/UX", "Animações", "Branding"],
+    liveUrl: "https://sensation-one.vercel.app/",
+    liveLabel: "Ver site",
+    repoUrl: "https://github.com/JonasEstevess/Sensation",
+    accent: "from-violet-500/20 to-lime-500/20",
+  },
+  {
+    title: "Studio Aura",
+    image: "/projects/studio-aura.webp",
+    description:
+      "Landing page premium para um escritório de arquitetura e design de interiores de alto padrão, com o conceito de luxo discreto: identidade minimalista, tipografia editorial e foco em conversão de contatos.",
+    extra:
+      "Hero com vídeo de fundo, metodologia em três etapas, galeria de projetos, depoimentos em slider, formulário com validação, integração com WhatsApp e animações de rolagem com GSAP e ScrollTrigger.",
+    tags: ["HTML", "CSS", "JavaScript", "GSAP", "UI/UX", "Responsividade"],
+    liveUrl: "https://studio-aura-xi.vercel.app/",
+    liveLabel: "Ver site",
+    repoUrl: "https://github.com/JonasEstevess/StudioAura",
+    accent: "from-amber-500/20 to-stone-500/20",
+  },
+  {
     title: "Clone Airbnb",
     image: "/projects/clone-airbnb.webp",
     description:
