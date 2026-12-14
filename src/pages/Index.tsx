@@ -23,7 +23,10 @@ const STATEMENT =
   "Estudante de Engenharia de Software na *FIAP,* construindo produtos digitais com atenção a *detalhe* e *experiência* — colocando em prática o que aprendo através de *projetos reais.*";
 
 const Index = () => {
-  usePageTitle("Landing page");
+  usePageTitle(
+    "Landing page",
+    "Trajetória, projetos, skills e contato de Jonas Esteves, estudante de Engenharia de Software na FIAP."
+  );
   const { showIntro, finishIntro } = useIntroGate();
 
   if (showIntro) return <LoadingScreen onDone={finishIntro} />;
