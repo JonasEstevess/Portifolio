@@ -309,7 +309,8 @@ export const Game2D = () => {
         />
 
         {/* HUD */}
-        {hud && phase !== "intro" && (
+        {/* Hidden behind the menus that summarise the run, so they do not repeat it. */}
+        {hud && (phase === "playing" || phase === "paused") && (
           <div className="absolute inset-x-0 top-0 p-2 sm:p-3 flex items-start justify-between gap-2 text-white text-[10px] sm:text-xs pointer-events-none">
             <div className="flex flex-col gap-1.5">
               <div className="flex gap-1" aria-label={`${hud.hearts} de ${MAX_HEARTS} vidas`}>
