@@ -45,7 +45,7 @@ export const Game2D = () => {
   const [best, setBest] = useState<number | null>(null);
   const [newRecord, setNewRecord] = useState(false);
   const [isTouch, setIsTouch] = useState(false);
-  const [size, setSize] = useState({ w: VIEW_W, h: VIEW_H, view: VIEW_W, reserve: 0 });
+  const [size, setSize] = useState({ w: VIEW_W, h: VIEW_H, view: VIEW_W, reserve: 0, left: 0, right: 0 });
   const [banner, setBanner] = useState<number | null>(null);
 
   // The loop and key handlers live for the whole mount; they read these refs instead of stale state.
@@ -113,21 +113,27 @@ export const Game2D = () => {
 
   // Fit the canvas to the window. The view keeps its height (the whole level is always visible
   // top to bottom) and shows between 16 and 25 tiles across depending on the screen's shape, so a
-  // phone held upright gets big pixels instead of a thin letterboxed strip. Touch screens in
-  // portrait also keep a band free at the bottom for the on-screen buttons.
+  // phone held upright gets big pixels instead of a thin letterboxed strip. Touch screens keep the
+  // on-screen buttons off the scene: a band at the bottom in portrait, side gutters in landscape
+  // (otherwise the jump button sits right where the next bug comes from).
   useEffect(() => {
     const fit = () => {
       const { innerWidth: w, innerHeight: h } = window;
       const touch = window.matchMedia("(pointer: coarse)").matches;
-      const reserve = touch && h > w ? Math.min(190, h * 0.26) : 0;
+      const portrait = h > w;
+      const reserve = touch && portrait ? Math.min(190, h * 0.26) : 0;
+      // Matches the button layout below: ◀ ▶ end 160 px from the left edge, ▲ starts 100 px from the right.
+      const left = touch && !portrait ? 168 : 0;
+      const right = touch && !portrait ? 108 : 0;
       const available = h - reserve;
-      const tiles = Math.max(MIN_VIEW_W / TILE, Math.min(VIEW_W / TILE, Math.round(((VIEW_H * w) / available) / TILE)));
+      const width = w - left - right;
+      const tiles = Math.max(MIN_VIEW_W / TILE, Math.min(VIEW_W / TILE, Math.round(((VIEW_H * width) / available) / TILE)));
       const view = tiles * TILE;
-      const raw = Math.min(w / view, available / VIEW_H);
+      const raw = Math.min(width / view, available / VIEW_H);
       const scale = raw >= 2 ? Math.floor(raw * 2) / 2 : raw;
       viewRef.current = view;
       if (gameRef.current) gameRef.current.viewWidth = view;
-      setSize({ w: Math.floor(view * scale), h: Math.floor(VIEW_H * scale), view, reserve });
+      setSize({ w: Math.floor(view * scale), h: Math.floor(VIEW_H * scale), view, reserve, left, right });
     };
     fit();
     window.addEventListener("resize", fit);
@@ -289,7 +295,7 @@ export const Game2D = () => {
   return (
     <div
       className="fixed inset-0 bg-[#070818] overflow-hidden select-none flex items-center justify-center font-mono"
-      style={{ paddingBottom: size.reserve }}
+      style={{ paddingBottom: size.reserve, paddingLeft: size.left, paddingRight: size.right }}
     >
       <div className="relative" style={{ width: size.w, height: size.h }}>
         <canvas
@@ -303,7 +309,8 @@ export const Game2D = () => {
         />
 
         {/* HUD */}
-        {hud && phase !== "intro" && (
+        {/* Hidden behind the menus that summarise the run, so they do not repeat it. */}
+        {hud && (phase === "playing" || phase === "paused") && (
           <div className="absolute inset-x-0 top-0 p-2 sm:p-3 flex items-start justify-between gap-2 text-white text-[10px] sm:text-xs pointer-events-none">
             <div className="flex flex-col gap-1.5">
               <div className="flex gap-1" aria-label={`${hud.hearts} de ${MAX_HEARTS} vidas`}>
