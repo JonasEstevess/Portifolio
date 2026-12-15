@@ -521,7 +521,7 @@ export const Scene3D = () => {
                 width={240}
                 height={240}
                 aria-hidden
-                className="w-[92px] h-[92px] sm:w-[124px] sm:h-[124px] rounded-full bg-black/45 border border-white/15 backdrop-blur-sm pointer-events-none"
+                className="w-[92px] h-[92px] sm:w-[124px] sm:h-[124px] [@media(max-height:480px)]:w-[84px] [@media(max-height:480px)]:h-[84px] rounded-full bg-black/45 border border-white/15 backdrop-blur-sm pointer-events-none"
               />
             </div>
           </div>
